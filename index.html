@@ -21,12 +21,12 @@
  --shadow:inset 0 1px 6px #ffffff06,0 8px 24px #0001;color-scheme:dark
 }
 *{box-sizing:border-box}
-html{background:var(--paper);scroll-padding:calc(var(--head) + 12px) 0 18px}
+html{scrollbar-gutter:stable;background:var(--paper);scroll-padding:calc(var(--head) + 12px) 0 18px}
 body{margin:0;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--body);-webkit-font-smoothing:antialiased}
 a,button,input{font:inherit;color:inherit;border:0;background:none;padding:0;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,a,summary{cursor:pointer;transition:color .2s,background-color .22s,transform .25s var(--ease),opacity .25s}
 a:hover,button:hover,summary:hover{color:var(--ink)}
-button:active,summary:active{transform:scale(.966)}
+button:active,summary:active{color:var(--ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
 [hidden]{display:none!important}
 ::selection{background:var(--foam);color:var(--ink)}
@@ -39,10 +39,10 @@ header{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-
 #home svg{width:32px;height:32px;transition:transform .58s var(--ease)}
 #home:hover svg{transform:rotate(-12deg)}
 .tabs{position:relative;overflow:clip;overflow-clip-margin:6px;gap:clamp(24px,3vw,46px);white-space:nowrap;color:var(--faint)}
-.tabs button{position:relative;font-size:15.5px;letter-spacing:.25px;height:44px}
+.tabs button{position:relative;font-weight:500;font-size:15.5px;letter-spacing:.25px;height:44px}
 #tab-inequalities{letter-spacing:0}
-.tabs [aria-pressed=true]{color:var(--ink);font-weight:520}
-.tabs::after{content:"";position:absolute;left:0;bottom:1px;width:16px;height:2px;border-radius:5px;background:var(--ink);transform:translateX(calc(var(--tab-center) - 8px));transition:transform .45s cubic-bezier(.17,.75,.24,1)}
+.tabs [aria-pressed=true]{color:var(--ink)}
+.tabs::after{content:"";position:absolute;left:0;bottom:1px;width:16px;height:2px;border-radius:5px;background:var(--ink);transform:translateX(calc(var(--tab-center) - 8px));pointer-events:none;transition:transform .32s cubic-bezier(.32,.05,.2,1)}
 .actions{justify-self:end;gap:6px;color:var(--sub)}
 .actions button,.actions a{justify-content:center;width:38px;height:38px;border-radius:50%}
 .actions button:hover,.actions a:hover{background:var(--ghost);color:var(--ink)}
@@ -53,12 +53,8 @@ header{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-
 #surf{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:multiply;filter:invert(1);opacity:.87}
 [data-theme=dark] #surf{mix-blend-mode:screen;filter:none;opacity:1}
 .reading #horizon{display:none}
-#horizon{animation:emerge .85s var(--ease)}
-@keyframes emerge{from{opacity:.15}to{opacity:1}}
 @media(max-width:1259px){
  .reading .trail{position:sticky;top:calc(var(--head) - 1px);z-index:4;background:var(--paper);padding:3px 0;border-bottom:1px solid var(--rule)}
- .reading article{animation-name:fade}
- @keyframes fade{from{opacity:.32}to{opacity:1}}
 }
 @media(max-height:650px){
  :root{--art:clamp(150px,30vh,195px)}
@@ -72,8 +68,7 @@ main{width:min(var(--max),calc(100% - 80px));margin:0 auto 140px}
 .intro{text-align:center;padding-top:8px}
 .intro h1{margin:0 auto 30px;font-size:clamp(32px,2.95vw,46px);font-weight:550;line-height:1.24;letter-spacing:.06em;color:var(--ink);text-wrap:balance}
 :root[data-course=inequalities] .intro h1{letter-spacing:-.015em;font-weight:510}
-.intro,.tools,#rows,article{animation:appear .36s var(--ease)}
-@keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
 .searchbar{height:58px;max-width:676px;margin:auto;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:0 17px 0 5px;transition:border-color .35s,box-shadow .42s;background:var(--panel);color:var(--muted)}
 .searchbar:hover{border-color:color-mix(in srgb,var(--sub) 32%,var(--line))}
 .searchbar:focus-within{border-color:var(--sub);box-shadow:var(--shadow),0 0 0 4px var(--ghost);color:var(--ink)}
@@ -92,7 +87,7 @@ main{width:min(var(--max),calc(100% - 80px));margin:0 auto 140px}
 .chapters summary .icon{width:17px;transition:transform .27s var(--ease)}
 .chapters[open] summary .icon{transform:rotate(180deg)}
 .chapters summary::-webkit-details-marker,.contents summary::-webkit-details-marker{display:none}
-.menu{position:absolute;overscroll-behavior:contain;left:0;top:calc(100% + 9px);width:max-content;min-width:225px;max-width:min(340px,84vw);max-height:min(45vh,460px);overflow:auto;padding:7px;z-index:6;border-radius:14px;border:1px solid var(--line);background:var(--panel);box-shadow:0 14px 44px #0002;animation:appear .22s var(--ease)}
+.menu{position:absolute;overscroll-behavior:contain;left:0;top:calc(100% + 9px);width:max-content;min-width:225px;max-width:min(340px,84vw);max-height:min(45vh,460px);overflow:auto;padding:7px;z-index:6;border-radius:14px;border:1px solid var(--line);background:var(--panel);box-shadow:0 14px 44px #0002;animation:appear .15s var(--ease)}
 .jump{display:block;text-align:left;font-size:14px;line-height:1.55;padding:10px 12px;width:100%;color:var(--sub);border-radius:8px}
 .jump:hover,.jump.active{color:var(--ink);background:var(--ghost)}
 .jump i,.group h2 i{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--faint);letter-spacing:.04em}
@@ -105,9 +100,8 @@ main{width:min(var(--max),calc(100% - 80px));margin:0 auto 140px}
 .topic+.topic::before{content:"";position:absolute;left:31px;right:0;top:0;height:1px;background:var(--rule);z-index:-2}
 .topic::after{content:"";position:absolute;z-index:-1;inset:0 -12px 0 15px;background:var(--ghost);opacity:0;border-radius:10px;transition:opacity .22s}
 .topic:hover::after,.topic:focus-visible::after{opacity:1}
-.topic .row,.topic .meta>.icon{transition:transform .3s var(--ease),opacity .2s}
+.topic .meta>.icon{transition:transform .24s var(--ease),opacity .2s}
 .topic em{font:italic 15px var(--en);margin-left:9px;color:var(--sub)}
-.topic:hover .row,.topic:focus-visible .row{transform:translateX(4px)}
 .meta{font-size:13px;gap:20px;color:var(--faint);white-space:nowrap}
 .meta small,.info span{gap:6px}
 .meta small{font-size:12.5px}
@@ -247,7 +241,7 @@ figcaption{margin:10px 0 0;font-size:14px;color:var(--sub)}
  .info{column-gap:8px}
 }
 @media(max-height:600px) and (max-width:760px){:root{--art:168px}.intro h1{font-size:25px;margin-bottom:16px}.tools{margin-top:27px}}
-@media(hover:none){.topic:hover::after{opacity:0}.topic:hover .row,.topic:hover .meta>.icon{transform:none}.topic:active::after{opacity:1}}
+@media(hover:none){.topic:hover::after{opacity:0}.topic:hover .meta>.icon{transform:none}.topic:active::after{opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{
  header,#horizon,.trail,#top,.info button,.prevnext,#progress,.back,.tools,.toc{display:none!important}
@@ -349,11 +343,11 @@ This software is provided by the copyright holders and contributors “as is” 
 // No image sequences, dependencies or continuous work when the field is hidden.
 (()=>{
 'use strict'
-const root=document.documentElement,container=document.querySelector('#horizon')
+const container=document.querySelector('#horizon')
 const toggle=document.querySelector('#motion'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
 let canvas=document.querySelector('#surf'),render,w=0,h=0,dpr=1,time=0,last=0,id=0
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
-let target=0,phase=0,x=0,y=0,tx=0,ty=0,visible=true,still=false
+let x=0,y=0,tx=0,ty=0,visible=true,still=false
 try{still=localStorage.tideStill==='1'}catch{}
 const paused=()=>still||reduced.matches
 const drops=[],buffer=new Float32Array(12)
@@ -361,7 +355,7 @@ const common=`#version 300 es
 precision highp float;
 uniform vec2 size;
 uniform vec2 mouse;
-uniform float t,ratio,phase;
+uniform float t,ratio;
 float sq(float x){return x*x;}
 float noise(vec2 p){
  vec3 a=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));
@@ -369,7 +363,7 @@ float noise(vec2 p){
  return fract((a.x+a.y)*a.z);
 }
 vec2 origin(){return vec2(.023*mouse.x,.324+.014*mouse.y);}
-float bearing(){return .77+phase*2.04+.32*sin(.255*t)+mouse.x*.44-mouse.y*.23;}
+float bearing(){return .77+.32*sin(.255*t)+mouse.x*.44-mouse.y*.23;}
 `
 const screen=common+`
 void main(){
@@ -497,11 +491,11 @@ function ocean(){
   g.linkProgram(p)
   if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p))
   const u={}
-  for(const k of ['size','t','mouse','ratio','phase','tap[0]','count','budget'])u[k]=g.getUniformLocation(p,k)
+  for(const k of ['size','t','mouse','ratio','tap[0]','count','budget'])u[k]=g.getUniformLocation(p,k)
   return ()=>{
    g.useProgram(p)
    g.uniform2f(u.size,canvas.width,canvas.height);g.uniform1f(u.t,time)
-   g.uniform1f(u.ratio,dpr);g.uniform2f(u.mouse,x,y);g.uniform1f(u.phase,phase)
+   g.uniform1f(u.ratio,dpr);g.uniform2f(u.mouse,x,y)
    return u
   }
  }
@@ -525,7 +519,7 @@ function ink(){
   g.setTransform(dpr,0,0,dpr,0,0)
   g.fillStyle='#000';g.fillRect(0,0,w,h)
   const cx=w*.5+x*h*.025,cy=h*(.332+.014*y),r=h*.198
-  const a=.77+phase*2.04+.32*sin(time*.255)+x*.44-y*.23
+  const a=.77+.32*sin(time*.255)+x*.44-y*.23
   g.save();g.translate(cx,cy);g.rotate(a)
   const grad=g.createLinearGradient(-r,0,r,0)
   grad.addColorStop(0,'#0b1017');grad.addColorStop(.63,'#28303a');grad.addColorStop(1,'#fff')
@@ -561,21 +555,21 @@ function frame(now){
  if(document.hidden||!visible||document.body.classList.contains('reading'))return
  const dt=last?Math.min((now-last)*.001,.065):0
  const settled=paused()
- const interval=drops.length||Math.abs(tx-x)+Math.abs(ty-y)>.012||Math.abs(phase-target)>.02 ? .014 : .031
+ const interval=drops.length||Math.abs(tx-x)+Math.abs(ty-y)>.012 ? .014 : .031
  if(!settled&&last&&dt<interval){id=requestAnimationFrame(frame);return}
  last=now
- if(!settled)time+=dt
- x+=(tx-x)*(settled?1:1-Math.exp(-6*dt))
- y+=(ty-y)*(settled?1:1-Math.exp(-6*dt))
- phase+=(target-phase)*(settled?1:1-Math.exp(-3.8*dt))
+ if(!settled){
+  time+=dt
+  const ease=1-Math.exp(-6*dt)
+  x+=(tx-x)*ease
+  y+=(ty-y)*ease
+ }
  while(drops.length&&time-drops[0][2]>1.65)drops.shift()
  render()
  if(!settled)id=requestAnimationFrame(frame)
 }
 function refresh(){
  cancelAnimationFrame(id);last=0
- target=({stats:0,learning:1,inequalities:2})[root.dataset.course]||0
- if(time===0)phase=target
  id=requestAnimationFrame(frame)
 }
 function resize(){
@@ -634,7 +628,6 @@ function start(){
 }
 document.addEventListener('visibilitychange',refresh)
 reduced.addEventListener('change',controls)
-new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-course']})
 new ResizeObserver(resize).observe(container)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;refresh()}).observe(container)
 start()
@@ -713,16 +706,13 @@ function list(){
  $('#clear').hidden=!q;$('.searchbar kbd').hidden=!!q
 }
 const headerHeight=()=>$('header').offsetHeight
-function home(){
- document.title=names[course]+' · 潮汐笔记'
- view.innerHTML='<div class="entry"><div class="intro"><h1>'+names[course]+'</h1>'+
+function mountHome(){
+ view.innerHTML='<div class="entry"><div class="intro"><h1></h1>'+
  '<div class="searchbar"><button id="find" aria-label="搜索本课笔记">'+magnify+'</button><input type="text" aria-label="搜索关键词" autocomplete="off"><kbd>/</kbd><button id="clear" aria-label="清空搜索">×</button></div></div>'+
  '<div class="tools"><details class="chapters"><summary aria-label="章节目录" title="跳转到章节">章节目录'+icon('<path d="m6 9 6 6 6-6"/>')+'</summary><div class="menu"></div></details>'+
  '<small id="count" aria-live="polite"></small><button id="filter" title="只看真题或作业涉及的专题" aria-label="只看重点">'+star+'<span>只看重点</span></button></div>'+
  '<div id="rows"></div></div>'
  const input=$('.searchbar input')
- input.placeholder=course==='inequalities'?'搜索不等式、正文或手册编号…':'搜索本课的标题、缩写或正文…'
- input.value=q
  $('#find').onclick=()=>{
   input.focus({preventScroll:true})
   const rect=input.getBoundingClientRect()
@@ -732,6 +722,14 @@ function home(){
  $('#clear').onclick=()=>{q=input.value='';searching=false;input.blur();list()}
  input.oninput=()=>{q=input.value;searching=true;list()}
  $('#filter').onclick=()=>{priority=!priority;list()}
+}
+function home(){
+ if(!view.querySelector('.intro'))mountHome()
+ document.title=names[course]+' · 潮汐笔记'
+ $('.intro h1').textContent=names[course]
+ const input=$('.searchbar input')
+ input.placeholder=course==='inequalities'?'搜索不等式、正文或手册编号…':'搜索本课的标题、缩写或正文…'
+ input.value=q
  list()
 }
 // One continuous mark follows the active course, including browser history.
@@ -746,7 +744,7 @@ $('#home').onclick=e=>{
 }
 for(const id in names)$('#tab-'+id).onclick=()=>{
  if(active){pos=0;priority=false;searching=false;q='';location.hash=id;return}
- if(id===course){jump(0);return}
+ if(!pending&&id===course){jump(0);return}
  history.replaceState(null,'','#'+id)
  route()
 }
@@ -951,21 +949,79 @@ function read(t){
  $('#cite').onclick=()=>go(headings.at(-1))
  if(num)$('#direct').onclick=()=>{if(t.id==='em')location.hash='ecm';else go(headings.find(h=>h.innerText.includes('2025'))||headings[0])}
 }
+// Keep the shared controls still. A second selection during the exit only
+// changes the destination, so a burst of clicks never queues up old pages.
+const horizon=$('#horizon'),fades=new WeakMap()
+let pending=null
+function fade(parts,from,to,duration){
+ return parts.map(el=>{
+  fades.get(el)?.cancel()
+  const animation=el.animate([{opacity:from},{opacity:to}],{
+   duration,easing:to===1?'cubic-bezier(.18,.6,.32,1)':'cubic-bezier(.4,0,.62,1)',
+   fill:to===1?'none':'forwards'
+  })
+  fades.set(el,animation)
+  return animation
+ })
+}
+function finishRoute(){
+ if(!pending)return
+ const {id,t,exit,parts}=pending
+ pending=null
+ const level=Number(getComputedStyle(parts[0]).opacity)
+ exit[0].onfinish=null
+ for(const animation of exit)animation.cancel()
+ renderRoute(id,t)
+ if(!motion.matches&&!document.hidden){
+  fade(parts[0].isConnected?parts:[view],level,1,150)
+ }
+}
 function route(){
  const id=location.hash.slice(1),t=entries.find(x=>x.id===id)
+ const target=t?.course||(Object.hasOwn(names,id)?id:'stats')
+ for(const key in names)$('#tab-'+key).setAttribute('aria-pressed',key===target)
+ placeMarker()
+ if(pending){
+  pending.id=id;pending.t=t
+  return
+ }
+ const animate=!motion.matches&&!document.hidden&&view.animate
+ if(!view.firstChild||!animate){
+  if(animate&&!t)fade([horizon],.12,1,720)
+  renderRoute(id,t)
+  return
+ }
+ const local=!active&&!t&&scrollY<=horizon.offsetHeight
+ const parts=local?[$('.intro h1'),$('#count'),$('#rows')]:[view,horizon]
+ // Reuse an early fade-in on rapid reversals. Never hold a blank frame.
+ const level=Number(getComputedStyle(parts[0]).opacity)
+ if(level<.46){
+  renderRoute(id,t)
+  return
+ }
+ const exit=fade(parts,level,local ? .24 : .16,76*level)
+ pending={id,t,exit,parts}
+ exit[0].onfinish=finishRoute
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finishRoute()})
+motion.addEventListener('change',finishRoute)
+view.addEventListener('pointerdown',finishRoute,true)
+function renderRoute(id,t){
  if(!active&&t)pos=scrollY
  if(!t){
   const target=Object.hasOwn(names,id)?id:'stats'
-  if(target!==course){course=target;q='';priority=false;searching=false;pos=0}
+  if(target!==course){
+   pos=!active&&scrollY<=horizon.offsetHeight?scrollY:0
+   course=target;q='';priority=false;searching=false
+  }
   $('#home').href='#'+course
  }
  active=t;headings=[]
  document.body.classList.toggle('reading',!!t)
  if(t)read(t);else home()
- for(const key in names)$('#tab-'+key).setAttribute('aria-pressed',key===course)
- placeMarker()
  root.dataset.course=course
- window.scrollTo({top:t?0:pos,behavior:'instant'})
+ const top=t?0:pos
+ if(scrollY!==top)window.scrollTo({top,behavior:'instant'})
  update()
 }
 function update(){
@@ -1002,6 +1058,7 @@ $('#top').onclick=()=>jump(0)
 addEventListener('hashchange',route)
 addEventListener('scroll',update,{passive:true})
 addEventListener('keydown',e=>{
+ if(e.key==='/'||e.key==='Escape'||e.key==='Tab'||e.metaKey||e.ctrlKey)finishRoute()
  if(e.key==='Escape'&&$('.menu')?.parentNode.open){$('.menu').parentNode.open=false;$('.menu').parentNode.querySelector('summary').focus()}
  else if(e.key==='Escape'&&active)location.hash=course
  else if(e.key==='Escape'&&searching)$('#clear').click()
